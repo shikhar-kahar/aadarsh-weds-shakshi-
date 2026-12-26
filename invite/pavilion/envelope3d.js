@@ -148,7 +148,13 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
     for (let i = 0; i < 10; i++){ const m = new THREE.Mesh(new THREE.SphereGeometry(0.018 + Math.random()*0.015, 6, 5), crumb); m.position.set(p.x, p.y, p.z + 0.03); env.add(m);
       bits.push({m, v: new THREE.Vector3((Math.random() - 0.5)*2.2, 0.6 + Math.random()*1.4, Math.random()*0.8), w: new THREE.Vector3(), crumb: true}); }
   }
-  function toggle(){ if (sealed) crack(); open = !open; holder.classList.add('opened'); wake(); }
+  function toggle(){
+    if (sealed) crack();
+    open = !open;
+    holder.classList.toggle('opened', open);
+    if (!open) holder.classList.remove('card-ready');
+    wake();
+  }
   // taps: only on the envelope or the card; anything else goes on to the page
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   canvas.addEventListener('click', e => {
@@ -189,6 +195,7 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
     const back = Math.min(1, Math.max(0, (ang - 1.2)/0.6));
     hinge.position.z = T*7 - 0.07*back*back*(3 - 2*back);
     cardMesh.position.y = -0.02 + rise;
+    holder.classList.toggle('card-ready', open && rise > CH * 0.9);
     // the card stays in its pocket's plane the whole way (jumping to the front part way out made it pop over the flaps)
     lean += (roll - lean)*Math.min(1, dt*3);
     env.rotation.set(-0.05 + Math.abs(lean)*0.05, lean*0.35, 0);

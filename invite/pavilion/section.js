@@ -792,14 +792,15 @@
         padding: 4px 10px;
         text-align: center;
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(10px);
         pointer-events: none;
-        transition: opacity 0.42s ease 0.48s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
+        transition: opacity 0.14s ease, transform 0.2s ease;
       }
-      #gifts:has(#env.opened) .pv-card-overlay {
+      #gifts:has(#env.card-ready) .pv-card-overlay {
         opacity: 1;
         transform: translateY(0);
         pointer-events: auto;
+        transition: opacity 0.3s ease, transform 0.35s ease;
       }
       #gifts .pv-card-h {
         font-family: var(--script, 'Pinyon Script', cursive);
@@ -918,7 +919,7 @@
         'Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐'
       );
       const waUrl = `https://wa.me/918871250835?text=${waMsg}`;
-      import('/invite/pavilion/envelope3d.js?v=7')
+      import('/invite/pavilion/envelope3d.js?v=8')
         .then(({ envelope3d }) =>
           envelope3d(envEl, {
             seal: '/invite/pavilion/kit/seal_0.webp',
