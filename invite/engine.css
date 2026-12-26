@@ -803,7 +803,7 @@ audio { width: 100%; max-width: 360px; margin-top: 8px; }
 .rc-actions .btn { min-width: 60%; }
 @media (prefers-reduced-motion: reduce) { .rsvp-confirm[open] { animation: none; } }
 
-.signoff { padding: 56px 24px calc(56px + var(--safe-b)); text-align: center; }
+.signoff { padding: 56px 24px calc(10px + var(--safe-b)); text-align: center; }
 .so-text { margin: 0 auto; max-width: 26ch; font: italic 400 19px/1.45 var(--serif); color: var(--ink); }
 .so-text:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 17px/1.6 var(--deva); }
 .so-names { margin: 10px 0 0; font: 400 40px/1.2 var(--script); color: var(--gold-text, var(--gold-deep)); }
@@ -1000,14 +1000,14 @@ button, a, .textbtn { touch-action: manipulation; }
 
 /* Footer credit: A.C.P Invites */
 .acp-credit {
-  margin: 34px auto 0;
-  padding: 16px 12px 6px;
+  margin: 56px auto 0;
+  padding: 14px 12px 2px;
   border-top: 1px solid color-mix(in srgb, var(--gold, #b88a3b) 28%, transparent);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  font: 600 12px/1.4 var(--serif, 'Cormorant Garamond', Georgia, serif);
+  gap: 3px;
+  font: 600 12px/1.35 var(--serif, 'Cormorant Garamond', Georgia, serif);
   letter-spacing: 0.08em;
   color: #8a6d3b;
 }
