@@ -10,6 +10,7 @@
     { "source": "/i/demo", "destination": "/i/demo.html" },
     { "source": "/i/demo/card", "destination": "/i/card.html" },
     { "source": "/i/demo/og", "destination": "/logo/og-gulabi-mahal.png" },
+    { "source": "/_next/static/immutable/:path*", "destination": "/next-static/:path*" },
     { "source": "/invites/gulabi-mahal", "destination": "/index.html" }
   ]
 }
