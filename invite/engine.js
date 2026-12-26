@@ -1857,7 +1857,7 @@
     // Grouped by day (byDay), each day gets a heading and each function under it only its time.
     const days = byDay();
     const head = (d) => `<h3 class="tl-day reveal" ${LA()}>${esc(dayName(d.start))}</h3>`;
-    const list = days ? days.flatMap((d) => [head(d), ...d.evs]) : events();
+    const list = days ? days.flatMap((d) => d.evs.flatMap((e) => [head(e), e])) : events();
     // One invite of ours (custom.boldEvents, Sonali, 18 November 2026): each function's day, name and place heavier, in ink.
     return sec("celebrations", u.eventsT, `
       <div class="timeline${custom().boldEvents === true ? " tl-bold" : ""}${days ? " by-day" : ""}">

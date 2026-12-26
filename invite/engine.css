@@ -532,12 +532,13 @@ body.loud-hints .down svg { width: 32px; height: 32px; animation: loud-bob 1.4s 
 /* The celebrations */
 .timeline { position: relative; margin: 18px auto 0; max-width: 400px; }
 .timeline::before { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 1px; translate: -50% 0; background: linear-gradient(transparent, var(--gold) 12%, var(--gold) 88%, transparent); }
-.tl { --mood: var(--gold-deep); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 34px; padding: 18px 0; }
+.tl { --mood: var(--gold-deep); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 28px; padding: 18px 0; }
 .tl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; translate: -50% -50%; rotate: 45deg; background: var(--paper); border: 1px solid var(--gold); }
 .tl .art { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
 .tl .art.glyph { display: grid; place-items: center; color: var(--gold); }
 .tl .art.glyph .orn { width: 70%; }
-.tl .txt { display: grid; gap: 1px; }
+.tl .txt { display: grid; gap: 1px; min-width: 0; overflow-wrap: break-word; }
+.tl .nm, .tl .place, .tl .addr { max-width: 100%; overflow-wrap: break-word; }
 /* Of type, not child: a day's heading between the functions (byDay) doesn't break the left, right, left. */
 .tl:nth-of-type(odd) .art { order: 0; }
 .tl:nth-of-type(odd) .txt { order: 1; text-align: left; justify-items: start; }
