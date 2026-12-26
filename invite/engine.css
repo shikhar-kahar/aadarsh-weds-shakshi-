@@ -997,3 +997,25 @@ body { -webkit-overflow-scrolling: touch; }
 button, a, .textbtn { touch-action: manipulation; }
 .reveal { backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: opacity, transform; }
 .reveal.in { will-change: auto; }
+
+/* Footer credit: A.C.P Invites */
+.acp-credit {
+  margin: 34px auto 0;
+  padding: 16px 12px 6px;
+  border-top: 1px solid color-mix(in srgb, var(--gold, #b88a3b) 28%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px/1.4 var(--serif, 'Cormorant Garamond', Georgia, serif);
+  letter-spacing: 0.08em;
+  color: #8a6d3b;
+}
+.acp-credit a {
+  color: #8a6d3b;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.acp-credit a:hover {
+  text-decoration: underline;
+}

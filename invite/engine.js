@@ -2315,6 +2315,10 @@
         ${has(data.signoff) ? `<p class="so-text" ${LA()}>${String(pick(data.signoff)).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
         ${logoMark("so-logo")}
         ${closeNames() ? `<p class="so-names" ${LA()}>${names}</p>` : ""}
+        <div class="acp-credit">
+          <span>A.C.P Invites</span>
+          <a href="tel:7000371321">7000371321</a>
+        </div>
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
     drawArch();
