@@ -236,19 +236,17 @@
       );
     });
 
-    // 7. Petal-sweep Polaroid — tabletop slide from left with gentle tilt
-    const polaroid = paper.querySelector('#moment .heap .print');
-    if (polaroid) {
+    // 7. Petal-sweep Polaroid — gentle fade on whole section so petals never detach from the print
+    const momentHeap = paper.querySelector('#moment');
+    if (momentHeap) {
       gsap.fromTo(
-        polaroid,
-        { opacity: 0, x: -56, rotate: -9 },
+        momentHeap,
+        { opacity: 0 },
         {
           opacity: 1,
-          x: 0,
-          rotate: -1.6,
-          duration: 1.2,
-          ease: silk,
-          scrollTrigger: { trigger: '#moment .heap', start: 'top 88%', once: true },
+          duration: 1.0,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: momentHeap, start: 'top 90%', once: true },
         }
       );
     }
