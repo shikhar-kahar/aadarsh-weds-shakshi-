@@ -990,3 +990,10 @@ body.big-text #date .date-plain { font-size: clamp(40px, 12vw, 50px); }
 body.big-text #date .when-line { font-size: 24px; line-height: 1.35; text-wrap: balance; }
 body.big-text #venue .venue-name { font-size: 25px; max-width: none; text-wrap: balance; }
 body.big-text #venue .venue-name ~ p { font-size: 22px; }
+
+/* Performance & smoothness enhancements */
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { -webkit-overflow-scrolling: touch; }
+button, a, .textbtn { touch-action: manipulation; }
+.reveal { backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: opacity, transform; }
+.reveal.in { will-change: auto; }

@@ -85,8 +85,15 @@ function petalHeap(box, {petals, count = 320, area = box.parentElement}){
     if (f){ f.x = px; f.y = py; } else f = {x: px, y: py, lx: px, ly: py};
     awake = true;
   }
-  area.addEventListener('mousemove', e => { if (e.buttons) move(e.clientX, e.clientY); });
-  area.addEventListener('mousedown', e => move(e.clientX, e.clientY));
+  function wake(){
+    if (!seen || running) return;
+    running = true;
+    awake = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  area.addEventListener('mousemove', e => { if (e.buttons){ move(e.clientX, e.clientY); wake(); } });
+  area.addEventListener('mousedown', e => { move(e.clientX, e.clientY); wake(); });
   addEventListener('mouseup', () => f = null);
   let t0 = null, mode = null;
   area.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = [t.clientX, t.clientY]; mode = null; f = null; }, {passive: true});
@@ -96,9 +103,9 @@ function petalHeap(box, {petals, count = 320, area = box.parentElement}){
       const dx = Math.abs(t.clientX - t0[0]), dy = Math.abs(t.clientY - t0[1]);
       if (dx + dy < 6) return;
       mode = dx > dy*0.8 ? 'sweep' : 'scroll';
-      if (mode === 'sweep') move(t0[0], t0[1]);
+      if (mode === 'sweep'){ move(t0[0], t0[1]); wake(); }
     }
-    if (mode === 'sweep'){ e.preventDefault(); move(t.clientX, t.clientY); }
+    if (mode === 'sweep'){ e.preventDefault(); move(t.clientX, t.clientY); wake(); }
   }, {passive: false});
   area.addEventListener('touchend', () => { f = null; mode = null; });
 
@@ -198,20 +205,21 @@ function petalHeap(box, {petals, count = 320, area = box.parentElement}){
     g.globalAlpha = 1;
   }
 
-  let imgs = [], seen = false, last = performance.now();
+  let imgs = [], seen = false, running = false, last = performance.now();
   function frame(now){
-    if (!seen) return;
+    if (!seen){ running = false; return; }
     const dt = Math.min(0.033, (now - last)/1000); last = now;
     if (layout()){ seed(); awake = true; }
     if (awake && dt > 0){ awake = step(dt); draw(); }
-    requestAnimationFrame(frame);
+    if (awake || f){ requestAnimationFrame(frame); } else { running = false; }
   }
+  addEventListener('resize', () => wake(), {passive: true});
   const load = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('petals.js: cannot load ' + u)); im.src = u; });
   return Promise.all(petals.map(load)).then(list => {
     imgs = list;
     new IntersectionObserver(es => {
       seen = es[0].isIntersecting;
-      if (seen){ last = performance.now(); awake = true; requestAnimationFrame(frame); }
+      if (seen) wake();
     }).observe(cv);
   });
 }
