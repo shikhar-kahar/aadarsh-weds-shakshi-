@@ -1,0 +1,195 @@
+{
+  "layout": "keepsake",
+  "decor": "deepotsav",
+  "byDay": true,
+  "invShort": true,
+  "id": "gulabi-mahal",
+  "name": "Gulabi Mahal",
+  "line": "A rose-pink palace at dusk. Diya by diya the long pool lights up, the palace glows floor by floor, and your names appear in the sky.",
+  "story": "Your invite opens on a rose-pink palace at dusk, across a long pool lined with diyas. Your guest taps, both rows of diyas light together, the palace glows arch by arch up to its five domes, fireworks open over it, and your names are written in the sky. Inside, the page is light as morning, and every function is painted in its own carved jharokha window.",
+  "palette": {
+    "ink": "#3A211D",
+    "paper": "#F8EFE6",
+    "accent": "#B8456A",
+    "accent2": "#E79A7E",
+    "gold": "#B88A3B",
+    "night": "#1A2045"
+  },
+  "fonts": {
+    "script": "Pinyon Script",
+    "serif": "Cormorant Garamond",
+    "deva": "Tiro Devanagari Hindi",
+    "display": "Cinzel"
+  },
+  "moods": {
+    "haldi": {
+      "accent": "#C9821A",
+      "paper": "#FBF1DC"
+    },
+    "mehendi": {
+      "accent": "#4F7D35",
+      "paper": "#F3F1E2"
+    },
+    "sangeet": {
+      "accent": "#6B3FA0",
+      "paper": "#F5EDF4"
+    },
+    "wedding": {
+      "accent": "#A8243A",
+      "paper": "#FAEDE6"
+    },
+    "reception": {
+      "accent": "#A6782E",
+      "paper": "#F8F0E6"
+    }
+  },
+  "opening": {
+    "type": "keepsake",
+    "gesture": "diyas",
+    "film": "opening-v3.mp4",
+    "first": "opening-v3-first.webp",
+    "last": "opening-v3-last.webp",
+    "aspect": "9 / 16",
+    "focus": [
+      0.02,
+      0.03,
+      0.98,
+      0.95
+    ],
+    "tap": [
+      0.02,
+      0.1,
+      0.98,
+      0.95
+    ],
+    "from": 0.3,
+    "rate": 1.1,
+    "writeAt": 7.4,
+    "names": {
+      "left": 0.08,
+      "top": 0.045,
+      "right": 0.92,
+      "bottom": 0.31
+    },
+    "venueLine": true,
+    "tight": true,
+    "tone": "light",
+    "hint": {
+      "en": "Tap to light the diyas",
+      "hi": "दीये जलाने के लिए छुएँ"
+    },
+    "filmNote": "Made once in Google Flow on 25 November 2026 (gulabi-mahal/opening/flow, NOTES.md): a Nano Banana Pro first frame of a rose-pink Rajasthani palace at blue hour across a long reflecting pool lined with unlit diyas (drawn after the venue's own photographs), and a Nano Banana edit of it as the lit end frame (tiny steady diya flames, the arcade, jaali windows and five domes glowing, fountains still water). One Veo 3.1 Fast clip between the two (the first, from the first frame alone, made the diyas flare like torches and a fountain spit fire, and was dropped). Veo lit the right row first and the left row after the palace, so the film is made symmetric in code (tools/mirror_film.py: the right half mirrored onto the left about the measured axis, a 48 px blend at the seam, invisible on the central bay), its last 1.2 s eased to a stop (tools/easeout.py), cropped clear of Flow's marks (tools/process_film.py). The first and last frames are the film's own; the names are written in the sky above the domes, which start at 0.31.",
+    "fireworks": {
+      "from": 6.2,
+      "launch": 0.4,
+      "sky": [
+        0.18,
+        0.08,
+        0.82,
+        0.2
+      ],
+      "low": [
+        [
+          0.04,
+          0.27,
+          0.18,
+          0.32
+        ],
+        [
+          0.82,
+          0.27,
+          0.96,
+          0.32
+        ]
+      ]
+    },
+    "glints": [
+      {
+        "left": 0,
+        "top": 0.31,
+        "right": 1,
+        "bottom": 0.42
+      },
+      {
+        "left": 0.12,
+        "top": 0.5,
+        "right": 0.88,
+        "bottom": 0.6
+      },
+      {
+        "left": 0,
+        "top": 0.62,
+        "right": 0.42,
+        "bottom": 0.92
+      },
+      {
+        "left": 0.58,
+        "top": 0.62,
+        "right": 1,
+        "bottom": 0.92
+      }
+    ],
+    "edge": {
+      "top": "#145196",
+      "bottom": "#1f4163"
+    }
+  },
+  "art": {
+    "closed": "closed.webp",
+    "hero": "hero.webp",
+    "paper": "paper.webp",
+    "frame": "frame-v3.webp",
+    "divider": "divider-v2.webp",
+    "corner": "corner.webp",
+    "motif": "motif.webp",
+    "frameZone": {
+      "left": 0.225,
+      "top": 0.22,
+      "right": 0.775,
+      "bottom": 0.8
+    },
+    "invFrame": {
+      "top": "frame-web-v4-top.webp",
+      "mid": "frame-web-v4-mid.webp",
+      "bottom": "frame-web-v4-bottom.webp",
+      "topH": 0.3544,
+      "botH": 0.12,
+      "pad": [
+        0.1395,
+        0.14,
+        0.0642
+      ]
+    },
+    "heroCouple": null,
+    "cardHero": {
+      "file": "hero.webp",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    "fn": {
+      "haldi": "fn-haldi.webp",
+      "mehendi": "fn-mehendi.webp",
+      "sangeet": "fn-sangeet.webp",
+      "wedding": "fn-wedding.webp",
+      "reception": "fn-reception.webp",
+      "engagement": "fn-engagement.webp",
+      "baraat": "fn-baraat.webp",
+      "dinner": "fn-dinner.webp",
+      "ganesh": "fn-ganesh.webp",
+      "bhaat": "fn-bhaat.webp",
+      "bhajan": "fn-bhajan.webp",
+      "varmala": "fn-varmala.webp",
+      "bidaai": "fn-bidaai.webp",
+      "nikah": "fn-nikah.webp"
+    },
+    "venue": "venue.webp",
+    "dress": "dress.webp",
+    "scenes": {},
+    "notForNikah": [
+      "engagement",
+      "dinner"
+    ]
+  }
+}

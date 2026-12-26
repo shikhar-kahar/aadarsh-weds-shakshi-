@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="400" height="400">
+  <circle cx="120" cy="120" r="110" fill="none" stroke="#e4c686" stroke-width="1.8" opacity="0.95"/>
+  <circle cx="120" cy="120" r="102" fill="none" stroke="#e4c686" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+  <path d="M120 18 l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#e4c686" opacity="0.9"/>
+  <path d="M120 222 l2.5-5.5 5.5-0.8-4-4 0.8-5.5-4.8 2.5-4.8-2.5 0.8 5.5-4 4 5.5 0.8z" fill="#e4c686" opacity="0.8"/>
+  <text x="120" y="132" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="500" letter-spacing="4" fill="#fff6e6">A<tspan font-family="'Pinyon Script', cursive" font-size="44" fill="#e4c686" dx="4" dy="-6">&amp;</tspan><tspan dx="4" dy="6">S</tspan></text>
+  <line x1="72" y1="154" x2="168" y2="154" stroke="#e4c686" stroke-width="0.9" opacity="0.75"/>
+  <text x="120" y="176" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="3.5" fill="#f3dfc0">26 . 01 . 2027</text>
+  <text x="120" y="72" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="10.5" letter-spacing="3" fill="#f3dfc0">RAJNANDGAON</text>
+</svg>

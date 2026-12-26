@@ -1,0 +1,235 @@
+  /* One card per page, sized in CSS pixels at 96 per inch; the renderer sets the device scale for print. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #777; }
+  body { -webkit-font-smoothing: antialiased; }
+  /* Lining figures: Cormorant's old-style 1 reads as a capital I (Ayush, 17 November 2026). `font:` resets them, hence !important. */
+  *, *::before, *::after { font-variant-numeric: lining-nums !important; }
+  .card { position: relative; overflow: hidden; container-type: size; background: var(--paper) var(--paper-tex) center / cover; color: var(--ink); }
+  .card > * { position: absolute; }
+  .art { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .corner { width: 31cqw; height: auto; }
+  .corner.tl { left: 2.4cqw; top: 2.4cqw; }
+  .corner.tr { right: 2.4cqw; top: 2.4cqw; transform: scaleX(-1); }
+  .corner.bl { left: 2.4cqw; bottom: 2.4cqw; transform: scaleY(-1); }
+  .corner.br { right: 2.4cqw; bottom: 2.4cqw; transform: scale(-1, -1); }
+  .zone { display: grid; align-content: center; justify-items: center; text-align: center; }
+  .stack { --k: 1; display: grid; justify-items: center; width: 100%; }
+  .stack > * { margin: 0; }
+  p { margin: 0; text-wrap: balance; }
+  :is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font-family: var(--deva); letter-spacing: 0 !important; text-transform: none !important; }
+
+  /* Type, all in card-width units so every size renders identically. */
+  .kicker { font: italic 500 calc(4.2cqw * var(--k)) / 1.3 var(--serif); color: var(--soft); }
+  .kicker:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4cqw * var(--k)) / 1.5 var(--deva); }
+  .names { display: grid; justify-items: center; }
+  .names.inline { display: flex; align-items: baseline; gap: 0.18em; white-space: nowrap; }
+  /* Room for a script name's swashes and tails inside its own foil box, given back by the margin. */
+  .nm { font: 400 calc(15cqw * var(--k)) / 1.05 var(--names, var(--script)); background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0.2em 0.22em 0.3em; margin: -0.2em -0.1em -0.3em; white-space: nowrap; }
+  .nm:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(11cqw * var(--k)) / 1.3 var(--deva-display); }
+  /* The printed invitation (the 6 x 9 PDF) puts each foil name in as a picture of itself, drawn at the
+     print's 300 dpi. Chrome writes a gradient clipped to text as a soft mask, and Apple's renderer
+     (Preview, an iPhone's Files and Quick Look, Safari) cut that mask 1.44 inches into the name's box
+     and drew the rest of the gradient as a brown box over any name wider than that, on Jharokha and
+     every other design (17 November 2026). A filter makes Chrome paint the name itself, exactly as
+     the PNG has it. The invite PDF's pages (.phone) print their names in solid gold already
+     (workers/export/src/pdf.mjs). */
+  @media print { .card:not(.phone) .nm { filter: opacity(1); } }
+  .amp { font: italic 400 calc(8cqw * var(--k)) / 1 var(--serif); color: var(--gold-text); margin: 0.04em 0 0.1em; }
+  .amp:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.6cqw * var(--k)) / 1.4 var(--deva); }
+  .rule { width: calc(44cqw * var(--k)); height: auto; margin: calc(2.6cqw * var(--k)) 0 !important; }
+  .rule.orn { color: var(--gold-text); }
+  .date { font: 500 calc(4.8cqw * var(--k)) / 1.35 var(--serif); color: var(--ink); }
+  .date:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.6cqw * var(--k)) / 1.5 var(--deva); }
+  .caps { font: 500 calc(3.3cqw * var(--k)) / 1.5 var(--caps, var(--serif)); letter-spacing: 0.24em; padding-inline-start: 0.24em; text-transform: uppercase; color: var(--soft); }
+  .caps:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.8cqw * var(--k)) / 1.5 var(--deva); padding: 0; }
+  .city { font: 500 calc(4.2cqw * var(--k)) / 1.4 var(--caps, var(--serif)); letter-spacing: 0.26em; padding-inline-start: 0.26em; text-transform: uppercase; color: var(--ink); }
+  .city:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.6cqw * var(--k)) / 1.5 var(--deva); padding: 0; }
+  .note { font: italic 400 calc(3.7cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); max-width: 70cqw; }
+  .note:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.5cqw * var(--k)) / 1.6 var(--deva); }
+  .gap { height: calc(3.2cqw * var(--k)); }
+  .motif { width: calc(30cqw * var(--k)); height: auto; margin-bottom: calc(2cqw * var(--k)) !important; }
+  /* The couple's own logo, when they've chosen one, in the motif's place. */
+  .motif.logo { width: calc(24cqw * var(--k)); aspect-ratio: 1; object-fit: contain; }
+  /* The Story map comes whole, so it needs more of the card. */
+  .motif.logo.whole { width: calc(40cqw * var(--k)); }
+
+  /* Function cards */
+  .fn-art { width: calc(60cqw * var(--k)); max-height: calc(42cqh * var(--k)); object-fit: contain; margin-bottom: calc(1.5cqw * var(--k)) !important; }
+  .event { font: 400 calc(12.5cqw * var(--k)) / 1.05 var(--script); color: var(--mood); white-space: nowrap; padding: 0 0.1em; }
+  /* A name that would shrink the whole card a long way to fit one line takes two even lines instead
+     (cards.js fit): "Baraat Swagat, Varmala and Pheras" made its page half the size of the others
+     (Surabhi, 5 November 2026). */
+  .event.wrap { white-space: normal; text-wrap: balance; line-height: 1.15; }
+  .event:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(10cqw * var(--k)) / 1.3 var(--deva-display); }
+  .event-hi { font: 400 calc(4.6cqw * var(--k)) / 1.4 var(--deva); color: var(--gold-text); }
+  /* A script line's tall capitals reach up into the line above it: the date over a function's
+     name, the opening line over the first name, the kicker over the names, sat touching (Gautam,
+     1 November 2026). A little room above, only where script follows plain text. */
+  .caps + .event { margin-top: calc(2.2cqw * var(--k)) !important; }
+  .kicker + .names { margin-top: calc(1.8cqw * var(--k)) !important; }
+  .when { font: 500 calc(4.6cqw * var(--k)) / 1.4 var(--serif); color: var(--ink); margin-top: calc(1.6cqw * var(--k)) !important; }
+  .when:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.4cqw * var(--k)) / 1.5 var(--deva); }
+  .place { font: italic 400 calc(4cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); }
+  .place:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.8cqw * var(--k)) / 1.5 var(--deva); }
+  /* What to wear: the swatches and the words on one centred line, and words too long for it on their own centred
+     lines under the swatches (Gautam, 27 November 2026: a haldi's "Yellow and white, clothes you don't mind staining"
+     wrapped left-aligned beside its swatches, off the card's centre, on every design). */
+  .dress { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(1.2cqw * var(--k)) calc(2cqw * var(--k)); margin-top: calc(2.6cqw * var(--k)) !important; font: italic 400 calc(3.4cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); max-width: 76cqw; text-align: center; }
+  .dress > span:last-child { text-wrap: balance; }
+  .dress:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.3cqw * var(--k)) / 1.5 var(--deva); }
+  .sw { display: flex; gap: calc(1cqw * var(--k)); flex: none; }
+  .sw i { width: calc(4.4cqw * var(--k)); height: calc(4.4cqw * var(--k)); border-radius: 50%; box-shadow: 0 0 0 calc(0.35cqw * var(--k)) color-mix(in srgb, var(--gold) 55%, transparent); }
+  /* Long names wrap onto two lines rather than reach the painted corners beside them. */
+  .sign { font: 400 calc(6cqw * var(--k)) / 1.2 var(--names, var(--script)); color: var(--gold-text); margin-top: calc(3cqw * var(--k)) !important; max-width: 58cqw; margin-inline: auto; text-wrap: balance; }
+  .sign:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.6cqw * var(--k)) / 1.4 var(--deva); }
+  .sign-amp { font: italic 400 0.7em / 1 var(--serif); margin: 0 0.08em; }
+  /* One day's functions on one card (cards.js, custom.videoDays): the date as a function's name is set, then each
+     function, its time, its name in the script and colour, its place. */
+  .day-card .day-ev { display: grid; justify-items: center; margin-top: calc(4.4cqw * var(--k)) !important; }
+  .day-card .day-ev .when { margin-top: 0 !important; font-size: calc(4.2cqw * var(--k)); }
+  .day-card .day-nm { margin: 0; font: 400 calc(8.4cqw * var(--k)) / 1.12 var(--script); color: var(--mood); padding: 0 0.1em; }
+  .day-card .day-nm:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(6.4cqw * var(--k)) / 1.35 var(--deva-display); }
+  .sign-amp:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 0.75em / 1 var(--deva); }
+  .venue-line { margin-top: calc(0.6cqw * var(--k)) !important; font-size: calc(2.8cqw * var(--k)); }
+  .addr { font: 500 calc(3.3cqw * var(--k)) / 1.45 var(--serif); color: var(--soft); max-width: 72cqw; margin-top: calc(0.6cqw * var(--k)) !important; }
+  .addr:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.4cqw * var(--k)) / 1.55 var(--deva); }
+
+  /* Drawn for a phone's screen (cards.js PHONE: the video invite and the invite PDF): the date, the
+     place and the address larger, heavier and in the card's own ink, since families read them small
+     in WhatsApp (the collab bride Dipanwita, 3 November 2026). */
+  .card.phone .caps { font-size: calc(4cqw * var(--k)); font-weight: 600; color: var(--ink); }
+  .card.phone .place { font: italic 600 calc(4.9cqw * var(--k)) / 1.35 var(--serif); color: var(--ink); }
+  .card.phone .addr { font-size: calc(4.1cqw * var(--k)); font-weight: 600; color: var(--ink); max-width: 76cqw; }
+  .card.phone .when { font-weight: 600; }
+  /* What to wear too: its small grey italic was the line hardest to read on Deepotsav's night blue (Rahul's video, 9 November 2026). */
+  .card.phone .dress { font: italic 500 calc(3.9cqw * var(--k)) / 1.4 var(--serif); color: var(--ink); text-wrap: balance; }
+  /* In Hindi, the Hindi face, upright: the place's italic serif above had taken it back (Surabhi's Hindi PDF, 5 November 2026). */
+  .card.phone :is(.caps, .place, .addr, .when, .dress):is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font-family: var(--deva); font-style: normal; font-weight: 400; }
+
+  /* The printed invitation: smaller units because it holds the formal wording. */
+  .card.invite .om { font: 400 calc(4.2cqw * var(--k)) / 1.5 var(--deva); color: var(--gold-text); }
+  /* A blessing of several lines, each its own line, and one in English capitals smaller and spaced. */
+  .card.invite .om span { display: block; text-wrap: balance; }
+  .card.invite .om span + span { margin-top: 0.4em; }
+  .card.invite .om.latin { font: 600 calc(3.2cqw * var(--k)) / 1.7 var(--serif); letter-spacing: 0.06em; }
+  /* A design's blessing painting (Ayodhya's Ram Darbar): whole and uncropped at the head of the card. */
+  .card.invite .blessing { width: calc(36cqw * var(--k)); max-height: calc(30cqh * var(--k)); height: auto; object-fit: contain; margin-bottom: calc(1.5cqw * var(--k)) !important; }
+  /* A deity's emblem above the names (data.emblem): its line art painted in the design's foil. */
+  .card.invite .emblem { display: block; width: calc(17cqw * var(--k)); aspect-ratio: 1; margin: 0 auto calc(1cqw * var(--k)) !important; background: var(--foil); -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }
+  .card.invite .om:lang(ar) { font: 400 calc(4.8cqw * var(--k)) / 1.6 "Amiri", var(--deva); }
+  .card.invite .om:lang(bn) { font: 400 calc(4.2cqw * var(--k)) / 1.5 "Tiro Bangla", var(--deva); }
+  /* The Sikh pack's ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ and the Assamese one's (10 November 2026). */
+  .card.invite .om:lang(pa) { font: 400 calc(4.4cqw * var(--k)) / 1.5 "Tiro Gurmukhi", var(--deva); }
+  .card.invite .om:lang(as) { font: 400 calc(4.2cqw * var(--k)) / 1.5 "Tiro Bangla", var(--deva); }
+  /* A Telugu, Gujarati or Tamil invocation (శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు, 13 November 2026). */
+  .card.invite .om:lang(te) { font: 400 calc(4.2cqw * var(--k)) / 1.55 "Tiro Telugu", var(--deva); }
+  .card.invite .om:lang(gu) { font: 400 calc(4.2cqw * var(--k)) / 1.55 "Noto Serif Gujarati", var(--deva); }
+  .card.invite .om:lang(ta) { font: 400 calc(4.2cqw * var(--k)) / 1.55 "Tiro Tamil", "Noto Serif Tamil", var(--deva); }
+  /* Nastaliq hangs far above and below its line: Urdu lines get the room it needs. */
+  :lang(ur) { line-height: 1.95 !important; }
+  .card.invite .lede { font: italic 400 calc(4.4cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); max-width: 92%; margin-top: calc(2cqw * var(--k)) !important; }
+  .card.invite .lede:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.2cqw * var(--k)) / 1.55 var(--deva); }
+  .card.invite .nm { font-size: calc(12cqw * var(--k)); }
+  .card.invite .lede + .nm { margin-top: calc(-0.2em + 2.4cqw * var(--k)) !important; }
+  .card.invite .nm:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font-size: calc(9cqw * var(--k)); }
+  .card.invite .of { font: 500 calc(2.7cqw * var(--k)) / 1.5 var(--caps, var(--serif)); letter-spacing: 0.22em; padding-inline-start: 0.22em; text-transform: uppercase; color: var(--soft); }
+  .card.invite .of:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.4cqw * var(--k)) / 1.5 var(--deva); padding: 0; }
+  /* The parents a step under the names, any line naming another relation (G/D/O, N/O, grandparents) a step
+     under the parents, as engine.css (Nayanaa, 18 November 2026). */
+  .card.invite .parents { font: 500 calc(3.1cqw * var(--k)) / 1.45 var(--caps, var(--serif)); letter-spacing: 0.07em; padding-inline-start: 0.07em; text-transform: uppercase; color: var(--ink); max-width: 96%; }
+  .card.invite .parents:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.5cqw * var(--k)) / 1.5 var(--deva); padding: 0; }
+  .card.invite .parents .par-more { display: block; margin-top: 0.25em; font-size: 0.84em; letter-spacing: 0.04em; }
+  .card.invite .parents .par-more span { display: block; text-wrap: balance; }
+  .card.invite .parents:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) .par-more { font-size: 0.86em; letter-spacing: 0; }
+  .card.invite .nm.wrap { white-space: normal; text-wrap-style: balance; line-height: 1.02; }
+  /* Each family's line as one sentence (custom.parentsAround, one invite of ours, Sonali, 18 November 2026), as engine.css .inv-of. */
+  .card.invite .of-line { font: italic 400 calc(4cqw * var(--k)) / 1.45 var(--serif); color: var(--soft); max-width: 88%; text-wrap: balance; }
+  .card.invite .of-line span { font-style: normal; font-weight: 600; color: var(--ink); }
+  .card.invite .lede + .of-line { margin-top: calc(2.4cqw * var(--k)) !important; }
+  .card.invite.phone .of-line { font-size: calc(4.5cqw * var(--k)); color: var(--ink); }
+  .card.invite .of-line:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.9cqw * var(--k)) / 1.55 var(--deva); }
+  .card.invite .with { font: 400 calc(7cqw * var(--k)) / 1.1 var(--names, var(--script)); color: var(--gold-text); margin: calc(1.2cqw * var(--k)) 0 !important; }
+  .card.invite .with:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.4cqw * var(--k)) / 1.4 var(--deva); }
+  .card.invite .close { font: 400 calc(3.9cqw * var(--k)) / 1.5 var(--deva); color: var(--ink); margin-top: calc(2cqw * var(--k)) !important; }
+  /* The day, place and other dates stand apart from the families above them (7cqw, 3 until 20 November 2026: Pratikraj
+     found the date and venue read on from his bride's parents' names). */
+  .card.invite .date { font-size: calc(4.4cqw * var(--k)); margin-top: calc(7cqw * var(--k)) !important; }
+  .card.invite .venue { font: italic 400 calc(4cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); }
+  .card.invite .venue:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.9cqw * var(--k)) / 1.5 var(--deva); }
+  /* Another function's date under the place, as a printed card gives the lagan under the wedding
+     (keyDate): its name, then its day, on one line where it fits, so the card shrinks less. */
+  .card.invite .key { font: 500 calc(4.2cqw * var(--k)) / 1.35 var(--serif); color: var(--ink); margin-top: calc(1.2cqw * var(--k)) !important; }
+  .card.invite :is(.date, .venue) + .key { margin-top: calc(2.4cqw * var(--k)) !important; }
+  .card.invite .key-n { font-style: italic; }
+  .card.invite .key:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(4.2cqw * var(--k)) / 1.5 var(--deva); }
+  .card.invite .key:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) .key-n { font-style: normal; }
+  .card.invite.phone .key { font-weight: 600; }
+  /* The invitation on a phone's screen: the opening line, "Daughter of" and "Son of" and the venue
+     larger and heavier, in the card's ink (Dipanwita, 3 November 2026). */
+  .card.invite.phone .lede { font-weight: 600; font-size: calc(4.8cqw * var(--k)); color: var(--ink); }
+  .card.invite.phone .of { font-size: calc(3.3cqw * var(--k)); font-weight: 700; color: var(--ink); }
+  .card.invite.phone .parents { font-weight: 600; }
+  .card.invite.phone .venue { font-weight: 600; font-size: calc(4.6cqw * var(--k)); color: var(--ink); }
+  .card.invite.phone .date { font-weight: 600; }
+  /* The date under a gold foil to scratch (?scratch=1, the video's invitation, cards.js scratchFoil): a plaque
+     a little larger than the line, gone in a soft fade once scratched. */
+  /* As big as a scratch card (Gautam, 26 November 2026: "too small, make it a bigger rectangle ... we have space"):
+     the line padded out to most of the zone's width and three lines' height, the foil over all of it. */
+  .card.invite .date.has-foil { position: relative; box-sizing: border-box; width: 100%; justify-self: stretch; align-self: stretch; padding: 1.75em 0.6em !important; margin-top: calc(7cqw * var(--k)) !important; margin-bottom: calc(2.4cqw * var(--k)) !important; }
+  /* The date alone under the foil, bold and a size up (cards.js ?scratch=1: Krishna, 27 November 2026), then
+     bigger and heavier, at the plaque's same height (Krishna, 18 December 2026: "looking small after scratch").
+     Cormorant's heaviest face is 700, so a hairline stroke in its own ink thickens it. Only custom.scratchInInvite
+     invites draw this (theirs alone that day). */
+  .card.invite .date.has-foil { font-weight: 700; font-size: calc(9cqw * var(--k)); padding: 0.72em 0.3em !important; -webkit-text-stroke: 0.022em currentColor; letter-spacing: 0.01em; }
+  .v-foil { position: absolute; inset: 0 2%; border-radius: 0.6em; overflow: hidden; touch-action: none;
+    box-shadow: 0 0.12em 0.4em rgba(60, 40, 10, 0.35), inset 0 0 0 1px rgba(120, 85, 30, 0.5); transition: opacity 700ms ease; }
+  .v-foil canvas { display: block; width: 100%; height: 100%; }
+  .v-foil.done { opacity: 0; pointer-events: none; }
+  .card.invite.phone :is(.lede, .of, .parents, .venue, .date, .key):is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font-weight: 400; }
+  .qr-row { display: flex; align-items: center; gap: calc(3cqw * var(--k)); margin-top: calc(4cqw * var(--k)) !important; text-align: left; }
+  /* At least 2 cm square when printed at 6 in wide, so phones scan it from arm's length. */
+  .qr { width: max(13.2cqw, calc(19cqw * var(--k))); height: max(13.2cqw, calc(19cqw * var(--k))); flex: none; }
+  .qr-text { font: italic 400 calc(3.1cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); max-width: 46cqw; }
+  .qr-text:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 calc(3.1cqw * var(--k)) / 1.55 var(--deva); }
+
+  /* Thank-you: a photo in the collection's arch. */
+  .photo { width: calc(50cqw * var(--k)); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%; -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat; margin-bottom: calc(3cqw * var(--k)) !important; }
+
+  /* Story and link preview: the hero painting with the words on paper. */
+  .hero-top { left: 0; top: 0; width: 100%; height: 58%; object-fit: cover; object-position: 50% 0%; }
+  .hero-fade { left: 0; right: 0; top: 46%; height: 13%; background: linear-gradient(to bottom, transparent, var(--paper)); }
+  .og-art { top: 0; right: 0; width: 46%; height: 100%; object-fit: cover; }
+  .og-fade { top: 0; bottom: 0; right: 40%; width: 10%; background: linear-gradient(to right, var(--paper), transparent); }
+/* The Bismillah as its one calligraphic sign ﷽, eleven times as wide as it is tall in Amiri. */
+.card.invite .om.sign:lang(ar) { font-size: calc(4.2cqw * var(--k)); white-space: nowrap; }
+/* A line after the names that we set for one family ("Joining us … the maternal grandparents"), the names upright. */
+.card.invite .after { font: italic 400 calc(3.6cqw * var(--k)) / 1.4 var(--serif); color: var(--soft); max-width: 90%; margin-top: calc(2.4cqw * var(--k)) !important; }
+.card.invite .after span { display: block; text-wrap: balance; }
+.card.invite .after span + span { font-style: normal; font-weight: 500; color: var(--ink); font-size: calc(4cqw * var(--k)); }
+/* The names that invite, before the first words ("Mr. Mohammed Abdul Sami & Late Mrs. Saleha Begum"), upright as on the website. */
+.card.invite .from { font: 500 calc(4.2cqw * var(--k)) / 1.45 var(--serif); color: var(--ink); max-width: 92%; margin-top: calc(1.6cqw * var(--k)) !important; }
+.card.invite .from span { display: block; text-wrap: balance; }
+.card.invite .from + .lede { margin-top: calc(1cqw * var(--k)) !important; }
+/* One invite of ours (custom.boldText, Nayanaa, 20 November 2026): every line in the ink (cards.js gives --soft
+   the ink) and a step heavier, as its website draws them. The script faces keep their one weight, and no face
+   is drawn bold by the browser. */
+.card.bold-text { font-synthesis-weight: none; }
+.card.bold-text :is(p, li, span, div, small):not(.nm, .event, .sign, .with, b, strong, .card.invite.phone .of) { font-weight: 600; }
+/* One invite's lists page (its families) in the website's look (custom.invRule, cards.js .site-lines: Spandan & Disha,
+   18 December 2026): the design's ornament under the heading in place of the exporter's plain rule, the heading in gold,
+   its labels small gold capitals and its names upright, as the website's Our families. Only on pages of name lists (.v-wide). */
+.card.site-lines .stack:has(.v-wide) > .event { color: var(--gold-text, var(--gold)); }
+.card.site-lines .stack:has(.v-wide) > .v-rule { width: 46% !important; height: calc(5.5cqw * var(--k)) !important; background: var(--rule-art, var(--gold)) center / contain no-repeat !important; opacity: 1 !important; margin: calc(1.5cqw * var(--k)) auto calc(3cqw * var(--k)) !important; }
+.card.site-lines .stack:has(.v-wide) > .caps { font-size: calc(2.8cqw * var(--k)); color: var(--gold-text, var(--gold)); }
+.card.site-lines .stack:has(.v-wide) > .place { font-style: normal; color: var(--ink); font-size: calc(3.4cqw * var(--k)); }
+/* One invite of ours, its lettering as large as each card holds (custom.bigText, cards.js: the Wadhwas' Sahej Path,
+   22 December 2026): the small lines nearer the names' size, the pictures smaller to make the room, the place in the function's colour. */
+.card.big-text .fn-art { width: calc(38cqw * var(--k)); max-height: calc(22cqh * var(--k)); }
+.card.big-text .caps { font-size: calc(4.6cqw * var(--k)); letter-spacing: 0.12em; padding-inline-start: 0.12em; }
+.card.big-text .when { font-size: calc(6cqw * var(--k)); }
+.card.big-text .place { font-size: calc(6cqw * var(--k)); text-wrap: balance; }
+.card.fn.big-text .place { color: var(--mood); }
+.card.big-text .addr { font-size: calc(5.6cqw * var(--k)); }
+.card.invite.big-text :is(.lede, .date, .venue) { font-size: calc(6cqw * var(--k)); max-width: 100%; text-wrap: balance; }
+.card.invite.big-text .date { margin-top: calc(4.5cqw * var(--k)) !important; }
+.card.save.big-text .motif:not(.logo) { width: calc(13cqw * var(--k)); margin-bottom: 0 !important; }
