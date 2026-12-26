@@ -2315,8 +2315,6 @@
         ${has(data.signoff) ? `<p class="so-text" ${LA()}>${String(pick(data.signoff)).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
         ${logoMark("so-logo")}
         ${closeNames() ? `<p class="so-names" ${LA()}>${names}</p>` : ""}
-        ${hidden("madeWith") ? "" : `<a class="made" href="https://saath.studio" target="_blank" rel="noopener"><span ${LA()}>${esc(u.made)}</span><img src="${ROOT}mark.svg" alt="" width="16" height="16">saath.studio</a>`}
-        ${nextWedding(u)}
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
     drawArch();
@@ -2710,8 +2708,8 @@
   function downloadIcs(ev) {
     const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Saath Studio//Invite//EN", "BEGIN:VEVENT",
-      `UID:${slug}-${ev.id}@saath.studio`, `DTSTAMP:${stamp(new Date().toISOString())}`,
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aadarsh & Shakshi//Wedding Invite//EN", "BEGIN:VEVENT",
+      `UID:${slug}-${ev.id}@aadarsh-weds-shakshi`, `DTSTAMP:${stamp(new Date().toISOString())}`,
       // A function given by its date alone (noTime) is a whole day in the guest's calendar.
       ...(ev.noTime === true ? [`DTSTART;VALUE=DATE:${ev.start.slice(0, 10).replace(/-/g, "")}`, `DTEND;VALUE=DATE:${new Date(Date.parse(ev.start.slice(0, 10)) + 86_400_000).toISOString().slice(0, 10).replace(/-/g, "")}`] : [`DTSTART:${stamp(ev.start)}`, `DTEND:${stamp(ev.end || ev.start)}`]),
       `SUMMARY:${two(data.her.en, data.him.en).join(" & ")}: ${ev.name.en}`,
