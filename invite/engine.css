@@ -470,7 +470,7 @@ body.loud-hints .down svg { width: 32px; height: 32px; animation: loud-bob 1.4s 
 .inv .with:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 20px/1.4 var(--deva); }
 /* The parents a step under the names, and any line naming another relation (G/D/O, N/O, the grandparents)
    a step under the parents, lighter and closer set, as a printed card (Nayanaa, 18 November 2026). */
-.inv .parents { font: 500 13px/1.5 var(--caps); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); max-width: 34ch; }
+.inv .parents { font: 500 13px/1.55 var(--caps); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); max-width: 34ch; text-wrap: balance; }
 .inv .parents:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 15.5px/1.5 var(--deva); letter-spacing: 0; text-transform: none; }
 .inv .parents .par-more { display: block; margin-top: 3px; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: 0.05em; color: var(--ink); }
 .inv .parents .par-more span { display: block; text-wrap: balance; }
