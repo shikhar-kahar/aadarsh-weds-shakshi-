@@ -27,7 +27,7 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
   const [sealImg, cardImg, paperImg] = await Promise.all([seal, card, paper].map(load));
   await Promise.race([Promise.all([document.fonts.load('40px "Pinyon Script"'), document.fonts.load('20px "Cormorant Garamond"')]), new Promise(r => setTimeout(r, 800))]);
 
-  const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: false, powerPreference: 'high-performance'});
+  const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: 'high-performance'});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;   // PCF takes a blur radius (PCFSoft ignores it and drew a hard grey band)
@@ -93,21 +93,21 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
   // the page floated outside the card while it moved, his eyes); BTN is its box in the card's uv
   const BTN = {u0: 0.20, u1: 0.80, v0: 0.14, v1: 0.27};
   const cardCanvas = document.createElement('canvas');
-  function drawCard(label){ const c = cardCanvas; c.width = 1024; c.height = Math.round(1024*CH/CW); const g = c.getContext('2d');
+  function drawCard(label){ const c = cardCanvas; c.width = 1536; c.height = Math.round(1536*CH/CW); const g = c.getContext('2d');
     g.drawImage(cardImg, 0, 0, c.width, c.height); g.textAlign = 'center';
-    g.fillStyle = '#2a1814';
-    g.font = `400 ${c.height*0.155}px "Pinyon Script", Georgia, serif`;
+    g.fillStyle = '#1f110d';
+    g.font = `400 ${c.height*0.16}px "Pinyon Script", Georgia, serif`;
     g.fillText(lines[0] || '', c.width/2, c.height*0.29);
-    g.fillStyle = '#2e1d17';
-    g.font = `600 ${c.height*0.072}px "Cormorant Garamond", Georgia, serif`;
+    g.fillStyle = '#22140f';
+    g.font = `700 ${c.height*0.074}px "Cormorant Garamond", Georgia, serif`;
     lines.slice(1).forEach((l, i) => {
-      const y = c.height*(0.45 + i*0.115);
+      const y = c.height*(0.45 + i*0.12);
       g.fillText(l, c.width/2, y);
     });
     const bx = BTN.u0*c.width, bw = (BTN.u1 - BTN.u0)*c.width, by = (1 - BTN.v1)*c.height, bh = (BTN.v1 - BTN.v0)*c.height;
     g.fillStyle = '#7a5620'; g.beginPath(); g.roundRect(bx, by, bw, bh, bh/2); g.fill();
-    g.strokeStyle = '#5e4016'; g.lineWidth = 2; g.beginPath(); g.roundRect(bx, by, bw, bh, bh/2); g.stroke();
-    g.fillStyle = '#fff9ee'; g.font = `700 ${bh*0.38}px "Cormorant Garamond", Georgia, serif`; g.letterSpacing = `${bh*0.05}px`; g.textBaseline = 'middle';
+    g.strokeStyle = '#52360f'; g.lineWidth = 3; g.beginPath(); g.roundRect(bx, by, bw, bh, bh/2); g.stroke();
+    g.fillStyle = '#ffffff'; g.font = `700 ${bh*0.38}px "Cormorant Garamond", Georgia, serif`; g.letterSpacing = `${bh*0.05}px`; g.textBaseline = 'middle';
     g.fillText(label.toUpperCase(), c.width/2, by + bh/2 + 2); g.letterSpacing = '0px'; g.textBaseline = 'alphabetic';
   }
   drawCard(copyText);
@@ -132,7 +132,7 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
   function size(){
     const w = holder.clientWidth, h = holder.clientHeight*2.05;
     if (w === Wc && h === Hc) return;
-    Wc = w; Hc = h; renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+    Wc = w; Hc = h; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5)); renderer.setSize(w, h, false);
     camera.aspect = w/h; camera.updateProjectionMatrix();
     // the envelope fills the width in the lower half; the upper half is room for the card
     const dist = (W*1.08/2)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))/camera.aspect;

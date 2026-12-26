@@ -741,6 +741,15 @@
         height: 205%;
         display: block;
       }
+      #gifts .pv-gift-sub,
+      #gifts .pv-gift-lead {
+        transition: opacity 0.35s ease;
+      }
+      #gifts:has(#env.opened) .pv-gift-sub,
+      #gifts:has(#env.opened) .pv-gift-lead {
+        opacity: 0;
+        pointer-events: none;
+      }
       #gifts #env.opened + .pv-gift-hint {
         visibility: hidden;
       }
@@ -806,7 +815,7 @@
         'Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐'
       );
       const waUrl = `https://wa.me/918871250835?text=${waMsg}`;
-      import('/invite/pavilion/envelope3d.js?v=3')
+      import('/invite/pavilion/envelope3d.js?v=4')
         .then(({ envelope3d }) =>
           envelope3d(envEl, {
             seal: '/invite/pavilion/kit/seal_0.webp',
