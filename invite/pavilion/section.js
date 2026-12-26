@@ -441,21 +441,38 @@
         text-decoration-color: rgba(233, 207, 146, 0.55);
       }
       .pv-acp-bar {
-        background: #fbf4e4;
-        border-top: 1px solid rgba(154, 116, 50, 0.35);
-        padding: 14px 20px calc(14px + var(--safe-b, 0px));
+        background: #464a62;
+        border-top: 1px solid rgba(233, 207, 146, 0.25);
+        padding: 15px 20px calc(15px + var(--safe-b, 0px));
         text-align: center;
-        color: #7a5620;
-        font-family: system-ui, -apple-system, sans-serif;
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        line-height: 1.55;
+        color: #e9cf92;
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-size: 13.5px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        line-height: 1.6;
       }
       .pv-acp-bar a {
         color: inherit;
         text-decoration: none;
         font-variant-numeric: tabular-nums;
+      }
+      /* Cohesive translucent champagne-gold controls (match dusk & parchment) */
+      #controls .lang,
+      #controls .sound {
+        background: rgba(74, 78, 102, 0.78) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(233, 207, 146, 0.55) !important;
+        color: #f3dfb6 !important;
+        box-shadow: 0 6px 20px rgba(32, 24, 42, 0.24) !important;
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+      #controls .lang:hover,
+      #controls .sound:hover {
+        background: rgba(74, 78, 102, 0.92) !important;
+        border-color: rgba(233, 207, 146, 0.85) !important;
+        transform: scale(1.05);
       }
       footer.signoff.pv-dusk #lights {
         position: absolute;
@@ -724,12 +741,16 @@
         max-width: 30ch;
         margin: 0 auto 22px;
       }
-      #gifts #env {
+      #gifts .pv-env-wrap {
         position: relative;
-        z-index: 3;
         max-width: 300px;
         width: 86%;
         margin: 18px auto 8px;
+      }
+      #gifts #env {
+        position: relative;
+        z-index: 3;
+        width: 100%;
         aspect-ratio: 2.8 / 1.95;
         cursor: pointer;
       }
@@ -752,6 +773,81 @@
       }
       #gifts #env.opened + .pv-gift-hint {
         visibility: hidden;
+      }
+      #gifts:has(#env.opened) + .pv-gift-hint,
+      #gifts:has(#env.opened) .pv-gift-hint {
+        visibility: hidden;
+      }
+      #gifts .pv-card-overlay {
+        position: absolute;
+        left: 11%;
+        right: 11%;
+        bottom: 94%;
+        height: 68%;
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+        transition: opacity 0.42s ease 0.48s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
+      }
+      #gifts:has(#env.opened) .pv-card-overlay {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      #gifts .pv-card-h {
+        font-family: var(--script, 'Pinyon Script', cursive);
+        font-weight: 400;
+        font-size: clamp(24px, 6.2vw, 29px);
+        line-height: 1.05;
+        color: #3a211d;
+        margin: 0 0 6px;
+        white-space: nowrap;
+      }
+      #gifts .pv-card-p {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-weight: 500;
+        font-size: clamp(12px, 3.2vw, 13.5px);
+        line-height: 1.38;
+        color: #4a322a;
+        margin: 0 0 11px;
+        max-width: 100%;
+      }
+      #gifts .pv-card-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #7a5620;
+        color: #fffaf0;
+        text-decoration: none;
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        padding: 7px 16px;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(90, 62, 22, 0.22);
+        transition: transform 0.2s ease, background 0.2s ease;
+        white-space: nowrap;
+      }
+      #gifts .pv-card-btn:hover {
+        background: #664718;
+        transform: scale(1.03);
+      }
+      html[lang="hi"] #gifts .pv-card-h {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-size: clamp(20px, 5vw, 24px);
+      }
+      html[lang="hi"] #gifts .pv-card-p {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-size: 13px;
       }
       #gifts .pv-gift-hint {
         font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
@@ -799,7 +895,14 @@
       <h2 class="pv-gift-title">${c.heading}</h2>
       <p class="pv-gift-sub">${c.sub}</p>
       <p class="pv-gift-lead">${c.lead}</p>
-      <div id="env">${c.cardLines.map((l) => `<p>${l}</p>`).join('')}</div>
+      <div class="pv-env-wrap">
+        <div id="env">${c.cardLines.map((l) => `<p>${l}</p>`).join('')}</div>
+        <div class="pv-card-overlay">
+          <p class="pv-card-h">${c.cardLines[0]}</p>
+          <p class="pv-card-p">${c.cardLines[1]}<br>${c.cardLines[2]}</p>
+          <a class="pv-card-btn" href="https://wa.me/918871250835?text=${encodeURIComponent('Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐')}" target="_blank" rel="noopener">Send on WhatsApp</a>
+        </div>
+      </div>
       <p class="pv-gift-hint">${c.hint}</p>
     `;
 
@@ -815,7 +918,7 @@
         'Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐'
       );
       const waUrl = `https://wa.me/918871250835?text=${waMsg}`;
-      import('/invite/pavilion/envelope3d.js?v=5')
+      import('/invite/pavilion/envelope3d.js?v=7')
         .then(({ envelope3d }) =>
           envelope3d(envEl, {
             seal: '/invite/pavilion/kit/seal_0.webp',
@@ -840,6 +943,10 @@
       if (s) s.textContent = cc.sub;
       if (ld) ld.textContent = cc.lead;
       if (h) h.textContent = cc.hint;
+      const ch = sec.querySelector('.pv-card-h');
+      const cp = sec.querySelector('.pv-card-p');
+      if (ch) ch.textContent = cc.cardLines[0];
+      if (cp) cp.innerHTML = `${cc.cardLines[1]}<br>${cc.cardLines[2]}`;
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 

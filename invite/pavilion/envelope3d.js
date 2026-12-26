@@ -93,29 +93,10 @@ export async function envelope3d(holder, {seal, card, paper, copy: copyText = 'S
   // the page floated outside the card while it moved, his eyes); BTN is its box in the card's uv
   const BTN = {u0: 0.20, u1: 0.80, v0: 0.14, v1: 0.27};
   const cardCanvas = document.createElement('canvas');
-  function drawCard(label){ const c = cardCanvas; c.width = 1536; c.height = Math.round(1536*CH/CW); const g = c.getContext('2d');
-    g.drawImage(cardImg, 0, 0, c.width, c.height); g.textAlign = 'center';
-    g.lineJoin = 'round';
-    // Script heading with subtle stroke so hairlines never fade on mobile
-    g.font = `400 ${c.height*0.165}px "Pinyon Script", Georgia, serif`;
-    g.strokeStyle = '#1f110d'; g.lineWidth = 2.6; g.fillStyle = '#1f110d';
-    g.strokeText(lines[0] || '', c.width/2, c.height*0.295);
-    g.fillText(lines[0] || '', c.width/2, c.height*0.295);
-    // Crisp bold serif body text with matching ink stroke
-    g.font = `700 ${c.height*0.072}px Georgia, "Cormorant Garamond", serif`;
-    g.strokeStyle = '#22140f'; g.lineWidth = 0.8; g.fillStyle = '#22140f';
-    lines.slice(1).forEach((l, i) => {
-      const y = c.height*(0.46 + i*0.118);
-      g.strokeText(l, c.width/2, y);
-      g.fillText(l, c.width/2, y);
-    });
-    const bx = BTN.u0*c.width, bw = (BTN.u1 - BTN.u0)*c.width, by = (1 - BTN.v1)*c.height, bh = (BTN.v1 - BTN.v0)*c.height;
-    g.fillStyle = '#7a5620'; g.beginPath(); g.roundRect(bx, by, bw, bh, bh/2); g.fill();
-    g.strokeStyle = '#52360f'; g.lineWidth = 3; g.beginPath(); g.roundRect(bx, by, bw, bh, bh/2); g.stroke();
-    g.fillStyle = '#ffffff'; g.font = `700 ${bh*0.37}px system-ui, -apple-system, sans-serif`; g.letterSpacing = `${bh*0.05}px`; g.textBaseline = 'middle';
-    g.fillText(label.toUpperCase(), c.width/2, by + bh/2 + 2); g.letterSpacing = '0px'; g.textBaseline = 'alphabetic';
+  function drawCard(){ const c = cardCanvas; c.width = 1024; c.height = Math.round(1024*CH/CW); const g = c.getContext('2d');
+    g.drawImage(cardImg, 0, 0, c.width, c.height);
   }
-  drawCard(copyText);
+  drawCard();
   const cardTex = new THREE.CanvasTexture(cardCanvas);
   cardTex.colorSpace = THREE.SRGBColorSpace;
   cardTex.generateMipmaps = false;
