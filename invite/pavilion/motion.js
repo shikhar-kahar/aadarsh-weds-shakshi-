@@ -1,7 +1,5 @@
 /* Distinct, cinema-grade royal scroll animations — GSAP + ScrollTrigger + Lenis */
 (function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   let lenis = null;
   let initializedForLang = null;
 
@@ -97,6 +95,7 @@
 
     injectMotionCSS();
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     setupLenis();
 
     const lang = document.documentElement.lang || 'en';
@@ -439,7 +438,12 @@
       );
     }
 
+    // Refresh triggers once images/fonts settle and when the opening gate unlocks scroll
     setTimeout(() => ScrollTrigger.refresh(), 300);
+    setTimeout(() => ScrollTrigger.refresh(), 1200);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
   }
 
   function boot() {
@@ -450,6 +454,19 @@
     ])
       .then(() => {
         animatePaper();
+        // Re-measure all triggers the instant the opening palace gate finishes & unlocks scrolling
+        new MutationObserver(() => {
+          if (!document.body.classList.contains('sealed') && window.ScrollTrigger) {
+            setTimeout(() => window.ScrollTrigger.refresh(), 120);
+            setTimeout(() => window.ScrollTrigger.refresh(), 650);
+          }
+        }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('load', () => {
+          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        });
+        window.addEventListener('orientationchange', () => {
+          setTimeout(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 250);
+        });
         const paper = document.getElementById('paper');
         if (paper) {
           let timer = null;
