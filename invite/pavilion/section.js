@@ -347,3 +347,509 @@
     init();
   }
 })();
+
+/* Pavilion Dusk String-Lights Closing Card */
+(function () {
+  const FOOT_COPY = {
+    en: {
+      namesHtml: 'Aadarsh &amp;<br>Shakshi',
+      date: '26 · 01 · 2027 · RAJNANDGAON',
+      note: 'With love, laughter &amp; forever ahead',
+    },
+    hi: {
+      namesHtml: 'आदर्श संग<br>साक्षी',
+      date: '26 · 01 · 2027 · राजनांदगांव',
+      note: 'प्रेम, मुस्कान और सदा के साथ के लिए',
+    },
+  };
+
+  function injectFootStyles() {
+    if (document.getElementById('pv-footer-css')) return;
+    const style = document.createElement('style');
+    style.id = 'pv-footer-css';
+    style.textContent = `
+      footer.signoff.pv-dusk {
+        position: relative;
+        z-index: 1;
+        min-height: 88svh;
+        margin-top: 28px;
+        padding: 290px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          var(--paper, #f8efe6) 0%,
+          #f3dfd3 7%,
+          #dfb9b5 15%,
+          #b895a5 24%,
+          #887e99 34%,
+          #6b6e84 44%,
+          #5c6078 74%,
+          #4e526b 100%
+        );
+        color: #f7f0e4;
+      }
+      footer.signoff.pv-dusk::before {
+        display: none;
+      }
+      footer.signoff.pv-dusk::after {
+        display: none;
+      }
+      footer.signoff.pv-dusk #contacts {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 340px;
+        margin: 34px auto 0;
+        padding: 18px 8px 6px;
+        background: transparent;
+        color: #f7f0e4;
+      }
+      footer.signoff.pv-dusk #contacts .h {
+        color: #f2dab0;
+        background: none;
+        -webkit-text-fill-color: #f2dab0;
+        text-shadow: 0 2px 12px rgba(24, 18, 36, 0.25);
+        font-size: clamp(32px, 8.8vw, 40px);
+        margin-bottom: 6px;
+      }
+      footer.signoff.pv-dusk #contacts .sec-orn {
+        opacity: 0.85;
+        filter: brightness(1.18) saturate(0.85);
+      }
+      footer.signoff.pv-dusk #contacts .contacts,
+      footer.signoff.pv-dusk #contacts .list {
+        border-color: rgba(233, 207, 146, 0.28);
+      }
+      footer.signoff.pv-dusk #contacts li,
+      footer.signoff.pv-dusk #contacts .row,
+      footer.signoff.pv-dusk #contacts .c-row {
+        border-color: rgba(233, 207, 146, 0.28);
+        color: #f7f0e4;
+      }
+      footer.signoff.pv-dusk #contacts span,
+      footer.signoff.pv-dusk #contacts p {
+        color: #f7f0e4;
+      }
+      footer.signoff.pv-dusk #contacts a {
+        color: #e9cf92;
+        border-color: rgba(233, 207, 146, 0.55);
+        text-decoration-color: rgba(233, 207, 146, 0.55);
+      }
+      .pv-acp-bar {
+        background: #fbf4e4;
+        border-top: 1px solid rgba(154, 116, 50, 0.35);
+        padding: 14px 20px calc(14px + var(--safe-b, 0px));
+        text-align: center;
+        color: #7a5620;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.55;
+      }
+      .pv-acp-bar a {
+        color: inherit;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+      }
+      footer.signoff.pv-dusk #lights {
+        position: absolute;
+        left: 0;
+        top: 52px;
+        width: 100%;
+        height: 365px;
+        display: block;
+        pointer-events: none;
+        z-index: 2;
+      }
+      footer.signoff.pv-dusk .foot-stars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+      footer.signoff.pv-dusk .foot-stars i {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #f7e2a8;
+        box-shadow: 0 0 6px 1px rgba(247, 226, 168, 0.72);
+        animation: pv-twinkle 3.4s ease-in-out infinite;
+      }
+      @keyframes pv-twinkle {
+        0%, 100% { opacity: 0.22; transform: scale(0.85); }
+        50% { opacity: 0.95; transform: scale(1.25); }
+      }
+      footer.signoff.pv-dusk .foot-crest {
+        position: relative;
+        z-index: 2;
+        padding: 44px 28px 38px;
+        max-width: 340px;
+        width: 100%;
+        margin: 12px auto 0;
+        border: 1px solid rgba(233, 207, 146, 0.36);
+        border-radius: 170px 170px 18px 18px;
+        background: radial-gradient(ellipse at 50% 35%, rgba(233, 207, 146, 0.09), transparent 72%);
+      }
+      footer.signoff.pv-dusk .foot-crest::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border: 1px solid rgba(233, 207, 146, 0.18);
+        border-radius: 164px 164px 13px 13px;
+        pointer-events: none;
+      }
+      footer.signoff.pv-dusk .foot-orn {
+        font-size: 13px;
+        letter-spacing: 0.35em;
+        color: #e9cf92;
+        margin: 0 0 12px;
+        opacity: 0.9;
+      }
+      footer.signoff.pv-dusk .foot-names {
+        font-family: var(--script, 'Pinyon Script', cursive);
+        font-weight: 400;
+        font-size: clamp(46px, 13vw, 58px);
+        line-height: 1.05;
+        color: #f7f0e4;
+        margin: 0;
+        text-shadow: 0 2px 14px rgba(24, 18, 36, 0.25);
+      }
+      footer.signoff.pv-dusk .foot-date {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #e9cf92;
+        margin: 18px 0 0;
+      }
+      footer.signoff.pv-dusk .foot-note {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.55;
+        color: #ebe4d8;
+        margin: 16px auto 0;
+        max-width: 260px;
+        opacity: 0.92;
+      }
+      footer.signoff.pv-dusk .foot-sprig {
+        display: block;
+        width: 130px;
+        margin: 20px auto 0;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+      footer.signoff.pv-dusk .acp-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+        background: #fbf4e4;
+        border-top: 1px solid rgba(154, 116, 50, 0.35);
+        padding: 13px 20px calc(13px + var(--safe-b, 0px));
+        text-align: center;
+        color: #7a5620;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.55;
+      }
+      footer.signoff.pv-dusk .acp-bar a {
+        color: inherit;
+        text-decoration: none;
+        font-variant-numeric: tabular-nums;
+      }
+      html[lang="hi"] footer.signoff.pv-dusk .foot-names {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-size: clamp(32px, 8.5vw, 40px);
+        line-height: 1.3;
+      }
+      html[lang="hi"] footer.signoff.pv-dusk .foot-date,
+      html[lang="hi"] footer.signoff.pv-dusk .foot-note {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-style: normal;
+        letter-spacing: 0.04em;
+        text-transform: none;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function applyFootCopy(foot) {
+    const lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+    const c = FOOT_COPY[lang];
+    const n = foot.querySelector('.foot-names');
+    const d = foot.querySelector('.foot-date');
+    const t = foot.querySelector('.foot-note');
+    if (n) n.innerHTML = c.namesHtml;
+    if (d) d.textContent = c.date;
+    if (t) t.innerHTML = c.note;
+  }
+
+  function upgradeFooter() {
+    const foot = document.querySelector('#paper footer.signoff');
+    if (!foot || foot.classList.contains('pv-dusk')) return;
+    injectFootStyles();
+    foot.classList.add('pv-dusk');
+    foot.innerHTML = `
+      <div class="foot-stars" aria-hidden="true">
+        <i style="left:14%;top:18%;animation-delay:0s"></i>
+        <i style="left:82%;top:22%;animation-delay:1.1s"></i>
+        <i style="left:22%;top:36%;animation-delay:.6s"></i>
+        <i style="left:76%;top:41%;animation-delay:1.9s"></i>
+        <i style="left:10%;top:64%;animation-delay:1.4s"></i>
+        <i style="left:88%;top:68%;animation-delay:.4s"></i>
+        <i style="left:28%;top:78%;animation-delay:2.2s"></i>
+        <i style="left:70%;top:80%;animation-delay:.9s"></i>
+      </div>
+      <canvas id="lights"></canvas>
+      <div class="foot-crest">
+        <p class="foot-orn">&#10022; &nbsp; &#10022; &nbsp; &#10022;</p>
+        <h2 class="foot-names"></h2>
+        <p class="foot-date"></p>
+        <p class="foot-note"></p>
+        <img class="foot-sprig" src="/invite/pavilion/kit/sprig_0.webp" alt="" decoding="async" loading="lazy">
+      </div>
+    `;
+    const paper = document.getElementById('paper');
+    const contacts = paper && paper.querySelector('#contacts');
+    if (contacts) {
+      foot.appendChild(contacts);
+    }
+    if (paper && !paper.querySelector('.pv-acp-bar')) {
+      const bar = document.createElement('div');
+      bar.className = 'pv-acp-bar';
+      bar.innerHTML = '<div>A.C.P Invites</div><div><a href="tel:7000371321">7000371321</a></div>';
+      paper.appendChild(bar);
+    }
+    applyFootCopy(foot);
+    if (typeof window.stringLights === 'function') {
+      const cv = foot.querySelector('#lights');
+      if (cv) window.stringLights(cv);
+    }
+    new MutationObserver(() => applyFootCopy(foot)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang'],
+    });
+  }
+
+  function initFoot() {
+    upgradeFooter();
+    const paper = document.getElementById('paper');
+    if (paper) {
+      new MutationObserver(() => upgradeFooter()).observe(paper, { childList: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFoot);
+  } else {
+    initFoot();
+  }
+})();
+
+/* Pavilion Gifts Wax-Seal 3D Envelope (after "Getting there" / #travel) */
+(function () {
+  const GIFT_COPY = {
+    en: {
+      heading: 'Gifts',
+      sub: 'YOUR PRESENCE IS THE GREATEST GIFT',
+      lead: 'Your presence and heartfelt blessings are all we truly wish for as we begin our journey together.',
+      hint: 'Tap the seal',
+      cardLines: [
+        'With Blessings',
+        'May love, laughter & happiness',
+        'always bless Aadarsh & Shakshi.',
+      ],
+    },
+    hi: {
+      heading: 'आशीर्वाद',
+      sub: 'आपकी उपस्थिति ही सबसे अनमोल उपहार है',
+      lead: 'हमारी नई शुरुआत पर आपका स्नेह और आशीर्वाद ही हमारे लिए सबसे बड़ा उपहार है।',
+      hint: 'मोहर को छुएँ',
+      cardLines: [
+        'सस्नेह आशीर्वाद',
+        'आदर्श एवं साक्षी का जीवन',
+        'सदा प्रेम और खुशियों से भरा रहे।',
+      ],
+    },
+  };
+
+  function injectGiftStyles() {
+    if (document.getElementById('pv-gifts-css')) return;
+    const style = document.createElement('style');
+    style.id = 'pv-gifts-css';
+    style.textContent = `
+      #gifts {
+        position: relative;
+        text-align: center;
+        padding: 46px 22px 42px;
+        overflow-x: clip;
+      }
+      #gifts .pv-gift-title {
+        font-family: var(--script, 'Pinyon Script', cursive);
+        font-weight: 400;
+        font-size: clamp(38px, 10vw, 48px);
+        line-height: 1.08;
+        color: var(--ink, #3a211d);
+        margin: 0 0 8px;
+      }
+      #gifts .pv-gift-sub {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-deep, #7a5620);
+        margin: 0 auto 14px;
+        max-width: 24ch;
+        line-height: 1.5;
+      }
+      #gifts .pv-gift-lead {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-size: 16.5px;
+        line-height: 1.55;
+        color: var(--ink-soft, #5e4437);
+        max-width: 30ch;
+        margin: 0 auto 22px;
+      }
+      #gifts #env {
+        position: relative;
+        z-index: 3;
+        max-width: 300px;
+        width: 86%;
+        margin: 18px auto 8px;
+        aspect-ratio: 2.8 / 1.95;
+        cursor: pointer;
+      }
+      #gifts #env .env3d {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 205%;
+        display: block;
+      }
+      #gifts #env.opened + .pv-gift-hint {
+        visibility: hidden;
+      }
+      #gifts .pv-gift-hint {
+        font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+        font-style: italic;
+        font-size: 14.5px;
+        letter-spacing: 0.04em;
+        color: var(--gold-deep, #8a6a32);
+        margin: 6px 0 0;
+      }
+      html[lang="hi"] #gifts .pv-gift-title {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-size: clamp(28px, 7.2vw, 34px);
+      }
+      html[lang="hi"] #gifts .pv-gift-sub,
+      html[lang="hi"] #gifts .pv-gift-lead,
+      html[lang="hi"] #gifts .pv-gift-hint {
+        font-family: var(--deva, 'Tiro Devanagari Hindi', serif);
+        font-style: normal;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  let giftsMounted = false;
+  function mountGifts() {
+    if (giftsMounted && document.getElementById('gifts')) return;
+    const paper = document.getElementById('paper');
+    if (!paper) return;
+    const travel = paper.querySelector('#travel');
+    const anchor = travel ? travel.nextSibling : paper.querySelector('#family');
+    if (!anchor && !travel) return;
+
+    injectGiftStyles();
+    giftsMounted = true;
+
+    const lang = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+    const c = GIFT_COPY[lang];
+
+    const sec = document.createElement('section');
+    sec.id = 'gifts';
+    sec.className = 'sec in';
+    sec.innerHTML = `
+      <h2 class="pv-gift-title">${c.heading}</h2>
+      <p class="pv-gift-sub">${c.sub}</p>
+      <p class="pv-gift-lead">${c.lead}</p>
+      <div id="env">${c.cardLines.map((l) => `<p>${l}</p>`).join('')}</div>
+      <p class="pv-gift-hint">${c.hint}</p>
+    `;
+
+    if (travel && travel.parentNode) {
+      travel.parentNode.insertBefore(sec, travel.nextSibling);
+    } else if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(sec, anchor);
+    }
+
+    const envEl = sec.querySelector('#env');
+    if (envEl) {
+      const waMsg = encodeURIComponent(
+        'Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐'
+      );
+      const waUrl = `https://wa.me/918871250835?text=${waMsg}`;
+      import('/invite/pavilion/envelope3d.js?v=3')
+        .then(({ envelope3d }) =>
+          envelope3d(envEl, {
+            seal: '/invite/pavilion/kit/seal_0.webp',
+            card: '/invite/pavilion/kit/card_0.webp',
+            paper: '/invite/pavilion/kit/envelope_0.webp',
+            copy: 'Send on WhatsApp',
+            copied: 'Opening...',
+            whatsappUrl: waUrl,
+          })
+        )
+        .catch((err) => console.error('envelope3d error:', err));
+    }
+
+    new MutationObserver(() => {
+      const l = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+      const cc = GIFT_COPY[l];
+      const t = sec.querySelector('.pv-gift-title');
+      const s = sec.querySelector('.pv-gift-sub');
+      const ld = sec.querySelector('.pv-gift-lead');
+      const h = sec.querySelector('.pv-gift-hint');
+      if (t) t.textContent = cc.heading;
+      if (s) s.textContent = cc.sub;
+      if (ld) ld.textContent = cc.lead;
+      if (h) h.textContent = cc.hint;
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  function initGifts() {
+    mountGifts();
+    const paper = document.getElementById('paper');
+    if (paper) {
+      new MutationObserver(() => {
+        if (!document.getElementById('gifts')) {
+          giftsMounted = false;
+          mountGifts();
+        }
+      }).observe(paper, { childList: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGifts);
+  } else {
+    initGifts();
+  }
+})();
