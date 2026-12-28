@@ -99,6 +99,8 @@
     setupLenis();
 
     const lang = document.documentElement.lang || 'en';
+    // Wait until the opening gate unlocks scroll before creating ScrollTriggers
+    if (document.body.classList.contains('sealed')) return;
     if (initializedForLang === lang && paper.dataset.gsapDone === '1') return;
     initializedForLang = lang;
     paper.dataset.gsapDone = '1';
@@ -152,7 +154,7 @@
           duration: 1.15,
           ease: 'power2.inOut',
           clearProps: 'clipPath',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 78%', once: true },
         }
       );
     });
@@ -167,7 +169,7 @@
           scaleX: 1,
           duration: 0.95,
           ease: silk,
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 80%', once: true },
         }
       );
     });
@@ -202,7 +204,7 @@
           duration: 1.35,
           ease: 'power2.out',
           clearProps: 'clipPath',
-          scrollTrigger: { trigger: arch, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: arch, start: 'top 78%', once: true },
         }
       );
     }
@@ -218,7 +220,7 @@
           x: 0,
           duration: 0.95,
           ease: silk,
-          scrollTrigger: { trigger: story, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: story, start: 'top 78%', once: true },
         }
       );
     }
@@ -231,7 +233,7 @@
           x: 0,
           duration: 0.9,
           ease: silk,
-          scrollTrigger: { trigger: li, start: 'top 91%', once: true },
+          scrollTrigger: { trigger: li, start: 'top 80%', once: true },
         }
       );
     });
@@ -246,7 +248,7 @@
           opacity: 1,
           duration: 1.0,
           ease: 'power2.out',
-          scrollTrigger: { trigger: momentHeap, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: momentHeap, start: 'top 78%', once: true },
         }
       );
     }
@@ -277,7 +279,7 @@
           y: 0,
           duration: 0.75,
           ease: silk,
-          scrollTrigger: { trigger: pill, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: pill, start: 'top 80%', once: true },
         }
       );
     });
@@ -297,7 +299,7 @@
             rotate: 0,
             duration: 1.05,
             ease: silk,
-            scrollTrigger: { trigger: row, start: 'top 88%', once: true },
+            scrollTrigger: { trigger: row, start: 'top 78%', once: true },
           }
         );
       }
@@ -311,7 +313,7 @@
             duration: 0.95,
             delay: 0.12,
             ease: silk,
-            scrollTrigger: { trigger: row, start: 'top 88%', once: true },
+            scrollTrigger: { trigger: row, start: 'top 78%', once: true },
           }
         );
       }
@@ -329,7 +331,7 @@
           duration: 0.85,
           stagger: 0.12,
           ease: silk,
-          scrollTrigger: { trigger: cdCells[0], start: 'top 90%', once: true },
+          scrollTrigger: { trigger: cdCells[0], start: 'top 78%', once: true },
         }
       );
     }
@@ -346,7 +348,7 @@
           duration: 1.3,
           ease: 'power2.out',
           clearProps: 'clipPath',
-          scrollTrigger: { trigger: venueImg, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: venueImg, start: 'top 80%', once: true },
         }
       );
       gsap.to(venueImg, {
@@ -366,7 +368,7 @@
           x: 0,
           duration: 0.85,
           ease: silk,
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 80%', once: true },
         }
       );
     });
@@ -382,23 +384,24 @@
           rotate: 0,
           duration: 1.1,
           ease: silk,
-          scrollTrigger: { trigger: envWrap, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: envWrap, start: 'top 78%', once: true },
         }
       );
     }
 
-    // 14. Family blocks — calm alternating drift
-    paper.querySelectorAll('#family .fam-block, #family .group, #family p').forEach((el, i) => {
+    // 14. Family headings & EVERY list item — calm alternating drift right as each line enters view
+    paper.querySelectorAll('#family .caps, #family h3, #family li, #family p').forEach((el, i) => {
       if (el.classList.contains('h')) return;
+      el.style.overflowWrap = 'break-word';
       gsap.fromTo(
         el,
-        { opacity: 0, x: i % 2 === 0 ? -22 : 22 },
+        { opacity: 0, x: i % 2 === 0 ? -24 : 24 },
         {
           opacity: 1,
           x: 0,
-          duration: 0.8,
+          duration: 0.72,
           ease: silk,
-          scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         }
       );
     });
@@ -414,7 +417,7 @@
           y: 0,
           duration: 1.4,
           ease: 'power2.out',
-          scrollTrigger: { trigger: crest, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: crest, start: 'top 78%', once: true },
         }
       );
     }
@@ -431,7 +434,7 @@
           duration: 0.78,
           stagger: 0.12,
           ease: silk,
-          scrollTrigger: { trigger: '#contacts', start: 'top 92%', once: true },
+          scrollTrigger: { trigger: '#contacts', start: 'top 80%', once: true },
         }
       );
     }
@@ -452,11 +455,11 @@
     ])
       .then(() => {
         animatePaper();
-        // Re-measure all triggers the instant the opening palace gate finishes & unlocks scrolling
+        // Initialize ScrollTriggers only after the opening palace gate finishes & unlocks scrolling
         new MutationObserver(() => {
-          if (!document.body.classList.contains('sealed') && window.ScrollTrigger) {
-            setTimeout(() => window.ScrollTrigger.refresh(), 120);
-            setTimeout(() => window.ScrollTrigger.refresh(), 650);
+          if (!document.body.classList.contains('sealed')) {
+            setTimeout(() => animatePaper(), 120);
+            setTimeout(() => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, 650);
           }
         }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         window.addEventListener('load', () => {

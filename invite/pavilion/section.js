@@ -457,6 +457,16 @@
         text-decoration: none;
         font-variant-numeric: tabular-nums;
       }
+      /* Prevent horizontal overflow from slide animations & keep floating controls cleanly inside viewport */
+      html, body, .col, #paper {
+        overflow-x: clip;
+      }
+      #controls {
+        position: fixed !important;
+        right: max(14px, calc((100% - min(100%, var(--col, 480px))) / 2 + 14px)) !important;
+        bottom: calc(16px + var(--safe-b, 0px)) !important;
+        z-index: 40 !important;
+      }
       /* Cohesive translucent champagne-gold controls (match dusk & parchment) */
       #controls .lang,
       #controls .sound {
@@ -901,7 +911,7 @@
         <div class="pv-card-overlay">
           <p class="pv-card-h">${c.cardLines[0]}</p>
           <p class="pv-card-p">${c.cardLines[1]}<br>${c.cardLines[2]}</p>
-          <a class="pv-card-btn" href="https://wa.me/918871250835?text=${encodeURIComponent('Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐')}" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="pv-card-btn" href="https://wa.me/918871250835?text=${encodeURIComponent('Congratulations Aadarsh & Shakshi! Wishing you a lifetime of love, laughter & blessings.')}" target="_blank" rel="noopener">Send on WhatsApp</a>
         </div>
       </div>
       <p class="pv-gift-hint">${c.hint}</p>
@@ -916,7 +926,7 @@
     const envEl = sec.querySelector('#env');
     if (envEl) {
       const waMsg = encodeURIComponent(
-        'Warmest congratulations and heartfelt blessings to Aadarsh & Shakshi! May your journey together be filled with love, laughter & endless happiness forever. 🙏💐'
+        'Congratulations Aadarsh & Shakshi! Wishing you a lifetime of love, laughter & blessings.'
       );
       const waUrl = `https://wa.me/918871250835?text=${waMsg}`;
       import('/invite/pavilion/envelope3d.js?v=8')
